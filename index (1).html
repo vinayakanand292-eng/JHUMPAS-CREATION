@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17152b">
+<meta name="description" content="Jhumpa's Creation - Learn, Play and Relax">
+<title>JHUMPA'S CREATION</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap');
+:root{--bg:#111022;--panel:#1d1b35;--text:#fff;--muted:#aaa7c5;--pink:#ff8eb7;--purple:#a995ff;--blue:#8dcaff;--green:#91e8bd}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:Poppins,sans-serif;min-height:100vh}
+button{font:inherit;cursor:pointer;border:0}
+.app{max-width:1250px;margin:auto;padding:20px}
+header{display:flex;justify-content:space-between;align-items:center;padding:15px 0;gap:10px}
+.logo{font-weight:800;font-size:19px;letter-spacing:1px}.logo span{color:var(--pink)}
+.pill{background:var(--panel);padding:9px 15px;border-radius:30px;color:var(--pink);font-size:12px}
+.hero{margin:25px 0;padding:35px 25px;border-radius:28px;background:linear-gradient(120deg,#49365f,#25294d,#633b65);position:relative;overflow:hidden}
+.hero:after{content:"✦";position:absolute;font-size:160px;right:20px;top:-35px;opacity:.13}
+.hero small{color:#ffd0e2;letter-spacing:3px}.hero h1{font-family:"Playfair Display",serif;font-size:clamp(32px,7vw,55px);margin:15px 0}
+.hero p{color:#e4ddec;max-width:500px;font-size:14px}
+.hero button,.primary{margin-top:23px;padding:12px 22px;border-radius:30px;background:var(--pink);color:#241529;font-weight:700}
+.section-title{margin:35px 0 18px}.section-title h2{font-size:23px}.section-title p{font-size:12px;color:var(--muted);margin-top:5px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.card{background:var(--panel);border:1px solid #ffffff10;border-radius:23px;padding:23px;transition:.25s;cursor:pointer}
+.card:hover{transform:translateY(-5px);border-color:var(--pink)}.card .emoji{font-size:38px}
+.card h3{margin:15px 0 7px}.card p{font-size:12px;color:var(--muted);line-height:1.7}
+.card button{margin-top:18px;padding:9px 17px;border-radius:20px;background:#ffffff12;color:white}
+.study{border-top:3px solid var(--blue)}.games{border-top:3px solid var(--pink)}.stress{border-top:3px solid var(--green)}
+.subgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.item{padding:18px;background:var(--panel);border-radius:17px;border:1px solid #ffffff10;cursor:pointer}
+.item:active{transform:scale(.97)}.item span{font-size:25px}.item h4{font-size:13px;margin-top:9px}.item p{font-size:11px;color:var(--muted);margin-top:4px}
+.page{display:none;animation:appear .3s}.page.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.back{background:#ffffff12;color:white;padding:9px 16px;border-radius:20px;margin:20px 0}
+.page h2{font-size:25px;margin:12px 0}.box{background:var(--panel);padding:22px;border-radius:20px;margin:15px 0}
+.box input,.box textarea,.box select,.field{width:100%;padding:12px;border-radius:12px;background:#111022;color:white;border:1px solid #ffffff20;margin:10px 0;font:inherit}
+.action{padding:11px 18px;border-radius:13px;background:var(--pink);color:#201427;font-weight:700;margin:4px 4px 4px 0}
+.secondary{padding:10px 15px;border-radius:12px;background:#ffffff16;color:white;margin:4px}
+.result{margin-top:15px;line-height:1.8;color:var(--green)}
+.muted{color:var(--muted);font-size:12px;line-height:1.7}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:40px 0}
+.progress{height:7px;background:#ffffff15;border-radius:20px;margin-top:12px;overflow:hidden}.progress div{height:100%;width:0;background:var(--pink)}
+.chapter-row{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:13px;margin:8px 0;background:#ffffff09;border-radius:12px}
+.chapter-row button{background:#ffffff15;color:white;padding:7px 10px;border-radius:9px}
+.resource-card{background:#ffffff08;border:1px solid #ffffff12;padding:16px;border-radius:14px;margin:12px 0;line-height:1.8}
+.resource-card h3{color:var(--blue);margin-bottom:8px}
+.q-option{display:block;width:100%;text-align:left;background:#ffffff12;color:white;padding:12px;border-radius:11px;margin:8px 0}
+.q-option:disabled{opacity:.8}
+@media(max-width:650px){.app{padding:15px}.grid{grid-template-columns:1fr}.subgrid{grid-template-columns:repeat(2,1fr)}.hero{padding:28px 20px}.card{padding:20px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="logo">JHUMPA'S <span>CREATION</span></div><div class="pill">✦ YOUR LITTLE WORLD</div></header>
+<main id="home">
+<section class="hero"><small>WELCOME TO YOUR WORLD</small><h1>Hey, Jhumpa! ✨</h1><p>A little place to learn something new, play without limits and give your mind a peaceful break.</p><button onclick="document.getElementById('zones').scrollIntoView({behavior:'smooth'})">Explore Your World →</button></section>
+<div class="section-title"><h2>Your Three Worlds 🌷</h2><p>Choose what you feel like doing today.</p></div>
+<div class="grid" id="zones">
+<div class="card study" onclick="openPage('study')"><div class="emoji">📚</div><h3>Study Zone</h3><p>Your Class 10 CBSE preparation centre. Notes, practice, revision and mock tests.</p><button>Enter Study Zone →</button></div>
+<div class="card games" onclick="openPage('games')"><div class="emoji">🎮</div><h3>Game Zone</h3><p>Mini-games, puzzles and fun simulation experiences.</p><button>Enter Game Zone →</button></div>
+<div class="card stress" onclick="openPage('stress')"><div class="emoji">🌸</div><h3>Stress Release</h3><p>Take a break, explore creative activities and enjoy peaceful moments.</p><button>Enter Relaxation →</button></div>
+</div>
+<div class="section-title"><h2>Your Progress ⭐</h2><p>Your activities are saved on this device.</p></div>
+<div class="box"><h3>📖 Study Chapters Completed</h3><h2 id="progressText">0 chapters</h2><div class="progress"><div id="progressBar"></div></div><p class="muted" style="margin-top:10px">Update your progress in Study Zone.</p></div>
+</main>
+
+<section class="page" id="study">
+<button class="back" onclick="goHome()">← Home</button><h2>📚 Study Zone</h2><p class="muted">Class 10 CBSE | Your preparation centre</p>
+<div class="subgrid" style="margin-top:20px">
+<div class="item" onclick="openPage('math')"><span>📐</span><h4>Mathematics</h4><p>Standard Maths</p></div>
+<div class="item" onclick="subject('Science')"><span>🔬</span><h4>Science</h4><p>Physics, Chemistry, Biology</p></div>
+<div class="item" onclick="subject('Social Science')"><span>🌍</span><h4>Social Science</h4><p>All four subjects</p></div>
+<div class="item" onclick="subject('English')"><span>📖</span><h4>English</h4><p>Literature & Grammar</p></div>
+<div class="item" onclick="subject('Hindi Course A')"><span>✍️</span><h4>Hindi Course A</h4><p>Literature & Grammar</p></div>
+<div class="item" onclick="openPage('planner')"><span>🗓️</span><h4>Study Planner</h4><p>Daily targets</p></div>
+</div>
+<div class="box"><h3>📊 Chapter Progress Tracker</h3><input id="chapterName" placeholder="Enter completed chapter name"><button class="action" onclick="addChapter()">Mark Completed ✓</button><div id="chapterList" class="result"></div></div>
+<div class="box"><h3>🧠 Quick Revision</h3><p class="muted">Write down a question or concept you want to revise.</p><textarea id="revisionInput" placeholder="Your revision notes..."></textarea><button class="action" onclick="saveRevision()">Save Revision Notes</button><div id="revisionResult" class="result"></div></div>
+</section>
+
+<section class="page" id="math">
+<button class="back" onclick="openPage('study')">← Study Zone</button><h2>📐 Mathematics Standard</h2>
+<p class="muted">Choose a chapter to open its revision notes, key formulas, practice questions and MCQ quiz. Check the current CBSE syllabus before using a chapter for board preparation.</p>
+<div class="box"><h3>📚 Chapter Library</h3><input id="mathSearch" placeholder="Search a chapter..." oninput="renderMathChapters()"><div id="mathChapterList"></div></div>
+<div class="box"><h3>📝 Quick Practice</h3><p class="muted">Choose a chapter first, then open its quiz. Your quiz score is shown immediately.</p><div id="mathSummary" class="result">No chapter selected yet.</div></div>
+</section>
+
+<section class="page" id="mathChapter">
+<button class="back" onclick="openPage('math')">← Mathematics</button><h2 id="mathChapterTitle">Chapter</h2>
+<div class="subgrid">
+<div class="item" onclick="showMathTab('notes')">📝<h4>Revision Notes</h4></div>
+<div class="item" onclick="showMathTab('formulas')">📌<h4>Key Formulas</h4></div>
+<div class="item" onclick="showMathTab('questions')">⭐<h4>Practice Questions</h4></div>
+<div class="item" onclick="showMathTab('quiz')">🧠<h4>MCQ Quiz</h4></div>
+</div>
+<div class="box" id="mathContent"><p class="muted">Choose a learning section above.</p></div>
+</section>
+
+<section class="page" id="subjectPage"><button class="back" onclick="openPage('study')">← Study Zone</button><h2 id="subjectTitle">Subject</h2><div class="box"><h3>Available Study Resources</h3><p class="muted" style="margin:12px 0">Mathematics has a working chapter library. Other subject libraries will be added next.</p><div class="subgrid"><div class="item" onclick="resource('Notes')">📝<h4>Chapter Notes</h4></div><div class="item" onclick="resource('NCERT Solutions')">📚<h4>NCERT Solutions</h4></div><div class="item" onclick="resource('Previous Year Questions')">📄<h4>PYQs</h4></div><div class="item" onclick="resource('Important Questions')">⭐<h4>Important Questions</h4></div><div class="item" onclick="resource('MCQ Practice')">🧠<h4>MCQ Practice</h4></div><div class="item" onclick="resource('Sample Papers')">📋<h4>Sample Papers</h4></div></div><div id="resourceResult" class="result"></div></div></section>
+
+<section class="page" id="games"><button class="back" onclick="goHome()">← Home</button><h2>🎮 Game Zone</h2><p class="muted">Your fun starts here!</p><div class="subgrid" style="margin-top:20px">
+<div class="item" onclick="startGame('Supermarket Simulator')">🛒<h4>Supermarket</h4><p>Manage your store</p></div><div class="item" onclick="startGame('Cafe Simulator')">☕<h4>Cafe Simulator</h4></div><div class="item" onclick="startGame('Bakery Simulator')">🧁<h4>Bakery Simulator</h4></div><div class="item" onclick="startGame('Memory Match')">🧠<h4>Memory Match</h4></div><div class="item" onclick="startGame('Number Challenge')">🔢<h4>Number Challenge</h4></div><div class="item" onclick="startGame('Tic Tac Toe')">⭕<h4>Tic Tac Toe</h4></div><div class="item" onclick="startGame('Word Puzzle')">🔤<h4>Word Puzzle</h4></div><div class="item" onclick="startGame('Color Challenge')">🎨<h4>Color Challenge</h4></div><div class="item" onclick="startGame('Virtual Pet')">🐱<h4>Virtual Pet</h4></div></div><div class="box" id="gameArea"><h3>🎲 Game Console</h3><p class="muted" style="margin-top:8px">Select a game to begin.</p></div></section>
+
+<section class="page" id="stress"><button class="back" onclick="goHome()">← Home</button><h2>🌸 Stress Release</h2><p class="muted">Take a little break. You deserve it.</p><div class="subgrid" style="margin-top:20px">
+<div class="item" onclick="startGame('Bubble Pop')">🫧<h4>Bubble Pop</h4></div><div class="item" onclick="startGame('Happiness Jar')">💌<h4>Happiness Jar</h4></div><div class="item" onclick="startGame('Digital Garden')">🌻<h4>Digital Garden</h4></div><div class="item" onclick="startGame('Drawing Pad')">🎨<h4>Drawing Pad</h4></div><div class="item" onclick="startGame('Breathing Guide')">🌿<h4>Breathing Guide</h4></div><div class="item" onclick="startGame('Zen Space')">🌙<h4>Zen Space</h4></div></div><div class="box" id="stressArea"><h3>🌷 Your Relaxation Space</h3><p class="muted" style="margin-top:8px">Choose an activity above.</p></div></section>
+
+<section class="page" id="planner"><button class="back" onclick="openPage('study')">← Study Zone</button><h2>🗓️ Study Planner</h2><div class="box"><input id="taskInput" placeholder="Enter today's study target"><button class="action" onclick="addTask()">Add Target +</button><div id="taskList" class="result"></div></div></section>
+<footer><p>Made with ✨ for Jhumpa</p><p style="margin-top:7px">JHUMPA'S CREATION · LEARN • PLAY • RELAX</p></footer>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+function openPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$('home').style.display='none';$(id).classList.add('active');window.scrollTo(0,0)}
+function goHome(){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$('home').style.display='block';window.scrollTo(0,0)}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+let chapters=JSON.parse(localStorage.getItem('jhumpaChapters')||'[]');
+function updateProgress(){$('progressText').textContent=chapters.length+' chapters';$('progressBar').style.width=Math.min(chapters.length*5,100)+'%';$('chapterList').innerHTML=chapters.map(c=>'✓ '+escapeHTML(c)).join('<br>')}
+function addChapter(){let v=$('chapterName').value.trim();if(!v)return;if(!chapters.includes(v))chapters.push(v);localStorage.setItem('jhumpaChapters',JSON.stringify(chapters));$('chapterName').value='';updateProgress()}
+function subject(s){$('subjectTitle').textContent='📖 '+s;$('resourceResult').innerHTML='';openPage('subjectPage')}
+function resource(r){$('resourceResult').textContent=r+' for this subject are being prepared. The Mathematics library is available now.'}
+function saveRevision(){let v=$('revisionInput').value.trim();if(!v)return;localStorage.setItem('jhumpaRevision',v);$('revisionResult').textContent='✓ Revision notes saved on this device!'}
+let tasks=JSON.parse(localStorage.getItem('jhumpaTasks')||'[]');
+function addTask(){let v=$('taskInput').value.trim();if(!v)return;tasks.push(v);localStorage.setItem('jhumpaTasks',JSON.stringify(tasks));$('taskInput').value='';renderTasks()}
+function renderTasks(){$('taskList').innerHTML=tasks.map((t,i)=>'<div class="chapter-row">☐ '+escapeHTML(t)+' <button onclick="removeTask('+i+')">×</button></div>').join('')}
+function removeTask(i){tasks.splice(i,1);localStorage.setItem('jhumpaTasks',JSON.stringify(tasks));renderTasks()}
+
+/* Mathematics chapter content: concise study notes and original practice items. */
+const mathData=[
+{n:'Real Numbers',notes:'The Fundamental Theorem of Arithmetic states that every composite number can be expressed as a product of primes, uniquely apart from order. For two positive integers a and b: HCF × LCM = a × b. A rational number has a terminating decimal expansion only when its reduced denominator has no prime factors other than 2 and/or 5.',formulas:['For two positive integers: HCF(a,b) × LCM(a,b) = a × b','If denominator in lowest form is 2^m × 5^n, decimal expansion terminates.'],qs:['Find the HCF and LCM of 26 and 91.','Explain why 7 × 11 × 13 + 13 is composite.'],quiz:[['The prime factorisation of 72 is:', ['2³ × 3²','2² × 3³','2 × 3²','2³ × 3'],0],['A rational number has a terminating decimal when its reduced denominator has:', ['Only 3 and 5','Only 2 and/or 5 as prime factors','Any prime factor','Only 7'],1]]},
+{n:'Polynomials',notes:'A polynomial in x is an algebraic expression with non-negative integer powers of x. The zeroes are values of x for which p(x)=0. For a quadratic polynomial ax²+bx+c with zeroes α and β: sum of zeroes = −b/a and product = c/a.',formulas:['For ax²+bx+c: α+β = −b/a','For ax²+bx+c: αβ = c/a','For a linear polynomial ax+b: zero = −b/a'],qs:['Find the zeroes of x²−5x+6 and verify the relationship.','Form a quadratic polynomial whose zeroes are 2 and −3.'],quiz:[['Sum of zeroes of 2x²−7x+3 is:', ['3/2','7/2','−7/2','−3/2'],1],['If αβ=6 and α+β=5, a monic quadratic is:', ['x²+5x+6','x²−5x+6','x²+6x−5','x²−6x+5'],1]]},
+{n:'Pair of Linear Equations in Two Variables',notes:'A pair of linear equations represents two straight lines. A unique solution occurs when the lines intersect; no solution when they are parallel; infinitely many solutions when they coincide. You can solve by substitution, elimination or cross-multiplication.',formulas:['For a₁x+b₁y+c₁=0 and a₂x+b₂y+c₂=0','Unique solution: a₁/a₂ ≠ b₁/b₂','No solution: a₁/a₂ = b₁/b₂ ≠ c₁/c₂','Infinitely many: a₁/a₂ = b₁/b₂ = c₁/c₂'],qs:['Solve: 2x+y=7 and x−y=2.','Find k for which 2x+3y=7 and 4x+ky=14 have infinitely many solutions.'],quiz:[['Two lines intersect at exactly one point when:', ['a₁/a₂ = b₁/b₂','a₁/a₂ ≠ b₁/b₂','All ratios equal','They are parallel'],1],['The pair x+y=4 and 2x+2y=8 has:', ['No solution','One solution','Infinitely many solutions','Cannot say'],2]]},
+{n:'Quadratic Equations',notes:'A quadratic equation has the form ax²+bx+c=0, where a≠0. It can be solved by factorisation or the quadratic formula. The discriminant tells the nature of its roots.',formulas:['x = (−b ± √(b²−4ac))/(2a)','Discriminant D = b²−4ac','D>0: two distinct real roots; D=0: equal real roots; D<0: no real roots'],qs:['Solve x²−7x+12=0 by factorisation.','Find the nature of roots of 3x²−2x+1=0.'],quiz:[['The discriminant of x²−4x+4=0 is:', ['16','0','4','−4'],1],['If D<0, the equation has:', ['Two distinct real roots','Equal real roots','No real roots','One zero root'],2]]},
+{n:'Arithmetic Progressions',notes:'An arithmetic progression (AP) is a sequence in which the difference between consecutive terms is constant. This constant is the common difference d. The nth term and sum of first n terms can be found using the formulas below.',formulas:['nth term: aₙ = a + (n−1)d','Sum: Sₙ = n/2 [2a+(n−1)d]','Also: Sₙ = n/2 (a+l), where l is the last term'],qs:['Find the 20th term of 3, 7, 11, 15, ...','Find the sum of the first 25 positive integers.'],quiz:[['Common difference of 5, 2, −1, −4, ... is:', ['3','−3','−2','4'],1],['The nth term of an AP is:', ['a+(n−1)d','a+nd','a−nd','nd−a'],0]]},
+{n:'Triangles',notes:'Similar triangles have equal corresponding angles and proportional corresponding sides. The Basic Proportionality Theorem says a line parallel to one side of a triangle divides the other two sides in the same ratio. The Pythagoras theorem applies to right-angled triangles.',formulas:['If ΔABC ~ ΔDEF: AB/DE = BC/EF = AC/DF','BPT: if DE ∥ BC, then AD/DB = AE/EC','Pythagoras: hypotenuse² = perpendicular² + base²'],qs:['In ΔABC, DE ∥ BC. If AD=2, DB=3 and AE=4, find EC.','Check whether sides 6, 8, 10 form a right triangle.'],quiz:[['If two triangles are similar, their corresponding angles are:', ['Unequal','Equal','Supplementary','Always 90°'],1],['For a right triangle with legs 3 and 4, hypotenuse is:', ['5','6','7','4'],0]]},
+{n:'Coordinate Geometry',notes:'The Cartesian plane locates points using ordered pairs (x,y). The distance formula gives the length between two points. The section formula gives the coordinates of a point dividing a line segment in a given ratio.',formulas:['Distance: √[(x₂−x₁)²+(y₂−y₁)²]','Midpoint: ((x₁+x₂)/2, (y₁+y₂)/2)','Internal section m:n: ((mx₂+nx₁)/(m+n), (my₂+ny₁)/(m+n))'],qs:['Find the distance between (2,3) and (6,6).','Find the midpoint of (−2,5) and (4,−1).'],quiz:[['Distance between (0,0) and (3,4) is:', ['4','5','6','7'],1],['Midpoint of (2,4) and (6,8) is:', ['(4,6)','(8,12)','(2,2)','(3,4)'],0]]},
+{n:'Introduction to Trigonometry',notes:'Trigonometric ratios relate the sides of a right triangle to an acute angle θ. Learn the standard values for 0°, 30°, 45°, 60° and 90°. The reciprocal ratios are cosec, sec and cot.',formulas:['sin θ = perpendicular/hypotenuse','cos θ = base/hypotenuse','tan θ = perpendicular/base = sin θ/cos θ','sin²θ + cos²θ = 1; 1+tan²θ = sec²θ; 1+cot²θ = cosec²θ'],qs:['Evaluate 2sin30° + cos60°.','If tan θ=3/4 for an acute angle, find sin θ and cos θ.'],quiz:[['sin 30° equals:', ['1','√3/2','1/2','0'],2],['Which identity is correct?', ['sinθ+cosθ=1','sin²θ+cos²θ=1','tanθ=cosθ/sinθ','secθ=1/sinθ'],1]]},
+{n:'Some Applications of Trigonometry',notes:'Heights and distances problems use angles of elevation and depression. Draw a labelled right triangle, identify the angle and the known sides, then select sin, cos or tan. The line of sight is the slant distance from the observer to the object.',formulas:['tan θ = height/base','sin θ = height/line of sight','cos θ = base/line of sight'],qs:['A tree casts a 10 m shadow when the sun’s elevation is 45°. Find its height.','From a point 20 m away, the angle of elevation to a tower top is 30°. Express the height.'],quiz:[['Angle of elevation is measured:', ['From vertical downward','From horizontal upward','Between two vertical lines','From the ground downward'],1],['If tan θ = height/20, then height is:', ['20 tan θ','20/tan θ','20 sin θ','20 cos θ'],0]]},
+{n:'Circles',notes:'A tangent to a circle is perpendicular to the radius through the point of contact. Tangents drawn from an external point to a circle are equal in length. A tangent touches the circle at exactly one point.',formulas:['OT ⟂ PT, where PT is tangent at T','If PA and PB are tangents from external point P, then PA=PB'],qs:['From an external point P, two tangents PA and PB are drawn. If PA=7 cm, find PB.','A tangent touches a circle at T. What is the angle between radius OT and tangent PT?'],quiz:[['A tangent is perpendicular to the radius at:', ['Centre','Any point','Point of contact','External point'],2],['Tangents from the same external point are:', ['Unequal','Equal','Parallel always','Perpendicular'],1]]},
+{n:'Areas Related to Circles',notes:'Use the circumference and area formulas for a circle. A sector is a part of a circle enclosed by two radii and an arc. A segment is the region between a chord and its corresponding arc.',formulas:['Circumference = 2πr','Area = πr²','Arc length = (θ/360°) × 2πr','Sector area = (θ/360°) × πr²'],qs:['Find the area of a circle of radius 7 cm using π=22/7.','Find the length of a 90° arc in a circle of radius 14 cm.'],quiz:[['Area of a circle of radius r is:', ['2πr','πr²','πd','πr'],1],['Area of a 90° sector is:', ['πr²','πr²/2','πr²/4','2πr'],2]]},
+{n:'Surface Areas and Volumes',notes:'Identify the solid and its dimensions before selecting a formula. For combined solids, add or subtract the relevant surface areas or volumes carefully. Use consistent units throughout.',formulas:['Cylinder: CSA=2πrh; Volume=πr²h','Cone: CSA=πrl; Volume=(1/3)πr²h; l=√(r²+h²)','Sphere: SA=4πr²; Volume=(4/3)πr³','Hemisphere: CSA=2πr²; TSA=3πr²; Volume=(2/3)πr³'],qs:['Find the volume of a cylinder with radius 3 cm and height 7 cm.','Find the slant height of a cone with radius 5 cm and height 12 cm.'],quiz:[['Volume of a cylinder is:', ['2πrh','πr²h','πrl','4πr²'],1],['Slant height of a cone is:', ['r+h','√(r²+h²)','r²+h²','2r+h'],1]]},
+{n:'Statistics',notes:'For grouped data, mean can be calculated by direct, assumed mean or step-deviation methods. The median is the middle value after arranging data; for grouped frequency distributions, use the median formula. The mode is the value occurring most frequently.',formulas:['Mean (direct): x̄ = Σfᵢxᵢ / Σfᵢ','Median = l + [(N/2 − cf)/f] × h','Mode = l + [(f₁−f₀)/(2f₁−f₀−f₂)] × h'],qs:['Find the mean of 2, 4, 6, 8, 10.','In a grouped distribution, identify what l, cf, f and h represent in the median formula.'],quiz:[['The mean of 2, 4, 6 is:', ['3','4','5','6'],1],['In the grouped median formula, N represents:', ['Class width','Total frequency','Lower limit','Frequency of median class'],1]]},
+{n:'Probability',notes:'Probability measures how likely an event is to occur. For equally likely outcomes, probability is the ratio of favourable outcomes to total outcomes. Probability lies between 0 and 1 inclusive.',formulas:['P(E) = Number of favourable outcomes / Total number of equally likely outcomes','P(not E) = 1 − P(E)','0 ≤ P(E) ≤ 1'],qs:['A fair die is thrown. Find the probability of getting an even number.','A bag has 3 red and 2 blue balls. Find the probability of selecting a blue ball.'],quiz:[['Probability of an impossible event is:', ['0','1','1/2','2'],0],['Probability of getting a head on a fair coin is:', ['0','1','1/2','2'],2]]}
+];
+let currentMath=0;
+function renderMathChapters(){let q=($('mathSearch').value||'').toLowerCase();$('mathChapterList').innerHTML=mathData.map((d,i)=>({d,i})).filter(x=>x.d.n.toLowerCase().includes(q)).map(({d,i})=>'<div class="chapter-row"><div><b>'+ (i+1)+'. '+escapeHTML(d.n)+'</b><div class="muted">Notes • Formulas • Practice • Quiz</div></div><button onclick="openMathChapter('+i+')">Open →</button></div>').join('')||'<p class="muted">No chapter found.</p>'}
+function openMathChapter(i){currentMath=i;$('mathChapterTitle').textContent=(i+1)+'. '+mathData[i].n;openPage('mathChapter');$('mathContent').innerHTML='<p class="muted">Choose Notes, Formulas, Practice Questions or MCQ Quiz.</p>'}
+function showMathTab(tab){let d=mathData[currentMath],out='';
+if(tab==='notes')out='<h3>📝 Revision Notes</h3><p>'+escapeHTML(d.notes)+'</p>';
+if(tab==='formulas')out='<h3>📌 Key Formulas</h3><ul>'+d.formulas.map(x=>'<li>'+escapeHTML(x)+'</li>').join('')+'</ul>';
+if(tab==='questions')out='<h3>⭐ Practice Questions</h3><ol>'+d.qs.map(x=>'<li>'+escapeHTML(x)+'</li>').join('')+'</ol><p class="muted">Try solving in your notebook, then check your NCERT examples and exercises.</p>';
+if(tab==='quiz'){out='<h3>🧠 MCQ Quiz</h3><div id="quizWrap"></div>'; $('mathContent').innerHTML=out;renderQuiz(d);return}
+$('mathContent').innerHTML='<div class="resource-card">'+out+'</div>'}
+function renderQuiz(d){let idx=0,score=0;const wrap=$('quizWrap');function draw(){if(idx>=d.quiz.length){wrap.innerHTML='<h3>Quiz complete! 🎉</h3><p>Your score: '+score+'/'+d.quiz.length+'</p><button class="action" onclick="showMathTab(\\'quiz\\')">Try again</button>';return}let q=d.quiz[idx];wrap.innerHTML='<p>Question '+(idx+1)+' of '+d.quiz.length+'</p><h4 style="margin:12px 0">'+escapeHTML(q[0])+'</h4>'+q[1].map((o,i)=>'<button class="q-option" data-i="'+i+'">'+String.fromCharCode(65+i)+'. '+escapeHTML(o)+'</button>').join('')+'<p id="quizFeedback" class="result"></p>';wrap.querySelectorAll('.q-option').forEach(b=>b.onclick=()=>{let chosen=+b.dataset.i;wrap.querySelectorAll('button').forEach(x=>x.disabled=true);let ok=chosen===q[2];if(ok)score++;$('quizFeedback').textContent=ok?'Correct! ✓':'Correct answer: '+q[1][q[2]];let next=document.createElement('button');next.className='action';next.textContent=idx===d.quiz.length-1?'See score':'Next question →';next.onclick=()=>{idx++;draw()};wrap.appendChild(next)})}draw()}
+$('mathSummary').textContent=mathData.length+' chapter guides are available. Open any chapter to begin.';
+const messages=['You are doing better than you think. 🌷','Small steps are still progress. ✨','You deserve a peaceful moment today. 💗','Take your time. There is no race. 🌸','You have so many wonderful things ahead. ⭐'];
+function startGame(name){let area=$('gameArea');if($('stress').classList.contains('active'))area=$('stressArea');area.innerHTML='<h3>'+escapeHTML(name)+'</h3><div id="gameContent" style="margin-top:15px"></div>';let c=$('gameContent');
+if(['Supermarket Simulator','Cafe Simulator','Bakery Simulator'].includes(name)){let stock=5,money=100;c.innerHTML='<p>Welcome, Manager! 💼</p><p>Stock: <b id="stock">5</b> | Coins: <b id="money">100</b></p><button class="action" id="buy">Buy stock (-10 coins)</button><button class="action" id="sell">Serve customer (+20 coins)</button><p id="simMsg" class="result"></p>';function draw(){ $('stock').textContent=stock;$('money').textContent=money;$('simMsg').textContent='Business is running! 🎉'}$('buy').onclick=()=>{if(money>=10){money-=10;stock++;draw()}else $('simMsg').textContent='Not enough coins.'};$('sell').onclick=()=>{if(stock>0){stock--;money+=20;draw()}else $('simMsg').textContent='No stock! Restock first.'}}
+else if(name==='Happiness Jar'){c.innerHTML='<p>Open a little happiness message 💌</p><button class="action" id="jar">Open Jar</button><p id="jarMsg" class="result"></p>';$('jar').onclick=()=>$('jarMsg').textContent=messages[Math.floor(Math.random()*messages.length)]}
+else if(name==='Tic Tac Toe'){let b=Array(9).fill(''),turn='X',finished=false;c.innerHTML='<div id="board" style="display:grid;grid-template-columns:repeat(3,65px);gap:5px"></div><p id="ticMsg" class="result">Your turn: X</p><button class="action" id="restartTic">Restart</button>';function draw(){ $('board').innerHTML=b.map((v,i)=>'<button data-i="'+i+'" style="height:65px;background:#393454;color:white;border-radius:12px;font-size:25px">'+v+'</button>').join('');$('board').querySelectorAll('button').forEach(x=>x.onclick=()=>play(+x.dataset.i))}function win(){for(let a of [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]])if(b[a[0]]&&b[a[0]]===b[a[1]]&&b[a[1]]===b[a[2]])return b[a[0]]+' wins!';return ''}function play(i){if(finished||b[i])return;b[i]=turn;let w=win();if(w){finished=true;$('ticMsg').textContent=w}else if(b.every(Boolean)){finished=true;$('ticMsg').textContent='Draw!'}else{turn=turn==='X'?'O':'X';$('ticMsg').textContent='Your turn: '+turn}draw()}$('restartTic').onclick=()=>{b=Array(9).fill('');turn='X';finished=false;$('ticMsg').textContent='Your turn: X';draw()};draw()}
+else if(name==='Bubble Pop'){let score=0;c.innerHTML='<p>Tap the bubbles! 🫧</p><div id="bubbles" style="display:flex;flex-wrap:wrap;gap:10px"></div><p id="bubbleScore" class="result">Popped: 0</p>';$('bubbles').innerHTML=Array.from({length:20},()=>'<button style="font-size:28px;background:#393454;border-radius:50%;width:52px;height:52px">🫧</button>').join('');$('bubbles').querySelectorAll('button').forEach(b=>b.onclick=()=>{b.remove();$('bubbleScore').textContent='Popped: '+(++score)})}
+else if(name==='Breathing Guide'){c.innerHTML='<div style="text-align:center;padding:25px"><div style="font-size:35px">🌿</div><h3 id="breathText">Ready?</h3><button class="action" id="breathStart">Start gentle 1-minute break</button></div>';$('breathStart').onclick=()=>{let i=0,steps=['Breathe in gently','Breathe out slowly'];$('breathText').textContent=steps[0];let timer=setInterval(()=>{$('breathText').textContent=steps[++i%2]},4000);setTimeout(()=>{clearInterval(timer);if($('breathText'))$('breathText').textContent='Well done! 🌸'},60000)}}
+else if(name==='Digital Garden'){c.innerHTML='<p>Grow your garden! 🌱</p><div id="garden" style="font-size:35px">🌱</div><button class="action" id="plant">Plant a flower +</button>';$('plant').onclick=()=>$('garden').insertAdjacentText('beforeend',' 🌻')}
+else if(name==='Memory Match'){let cards=['🌸','🌻','🌈','🐱','🌸','🌻','🌈','🐱'].sort(()=>Math.random()-.5),open=[],done=[];c.innerHTML='<div id="memoryBoard" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px"></div><p id="memoryMsg" class="result"></p>';function draw(){ $('memoryBoard').innerHTML=cards.map((v,i)=>'<button data-i="'+i+'" style="height:65px;border-radius:12px;background:#393454;color:white;font-size:25px">'+(done.includes(i)||open.includes(i)?v:'❔')+'</button>').join('');$('memoryBoard').querySelectorAll('button').forEach(b=>b.onclick=()=>flip(+b.dataset.i))}function flip(i){if(open.length===2||open.includes(i)||done.includes(i))return;open.push(i);draw();if(open.length===2){if(cards[open[0]]===cards[open[1]]){done.push(...open);open=[];$('memoryMsg').textContent='Match! 🎉';draw()}else setTimeout(()=>{open=[];draw()},700)}if(done.length===8)$('memoryMsg').textContent='You won! 🌟'}draw()}
+else if(name==='Number Challenge'){let answer=Math.floor(Math.random()*10)+1;c.innerHTML='<p>Guess a number between 1 and 10.</p><input id="guess" type="number" min="1" max="10"><button class="action" id="guessBtn">Check</button><p id="guessMsg" class="result"></p>';$('guessBtn').onclick=()=>$('guessMsg').textContent=+$('guess').value===answer?'Correct! 🎉':'Not quite. Try again!'}
+else if(name==='Word Puzzle'){c.innerHTML='<p>Unscramble this word: <b>APMUHJ</b></p><input id="wordGuess" placeholder="Your answer"><button class="action" id="wordBtn">Submit</button><p id="wordMsg" class="result"></p>';$('wordBtn').onclick=()=>$('wordMsg').textContent=$('wordGuess').value.trim().toUpperCase()==='JHUMPA'?'Correct! 🎉':'Try again!'}
+else if(name==='Color Challenge'){let colors=['Pink','Purple','Blue','Green'],answer=colors[Math.floor(Math.random()*4)];c.innerHTML='<p>Find the color: <b>'+answer+'</b></p>'+colors.map(x=>'<button class="action colorChoice" data-color="'+x+'">'+x+'</button>').join('')+'<p id="colorMsg" class="result"></p>';c.querySelectorAll('.colorChoice').forEach(b=>b.onclick=()=>$('colorMsg').textContent=b.dataset.color===answer?'Correct! 🎉':'Try again!')}
+else if(name==='Virtual Pet'){c.innerHTML='<div style="text-align:center;font-size:65px">🐱</div><p style="text-align:center">Meet your virtual pet!</p><div style="display:flex;justify-content:center;gap:10px"><button class="action" id="feedPet">Feed 🍎</button><button class="action" id="playPet">Play 🎾</button></div><p id="petMsg" class="result" style="text-align:center"></p>';$('feedPet').onclick=()=>$('petMsg').textContent='Your pet is happy! 😺';$('playPet').onclick=()=>$('petMsg').textContent='Your pet is playing! 🎾'}
+else if(name==='Drawing Pad'){c.innerHTML='<canvas id="drawCanvas" width="600" height="440" style="background:white;width:100%;border-radius:12px;touch-action:none"></canvas><button class="action" id="clearCanvas">Clear</button>';let cv=$('drawCanvas'),ctx=cv.getContext('2d'),drawing=false;cv.onpointerdown=e=>{drawing=true;let r=cv.getBoundingClientRect();ctx.beginPath();ctx.moveTo((e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height)};cv.onpointermove=e=>{if(!drawing)return;let r=cv.getBoundingClientRect();ctx.lineWidth=5;ctx.strokeStyle='#9b6bb3';ctx.lineTo((e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height);ctx.stroke()};cv.onpointerup=cv.onpointerleave=()=>drawing=false;$('clearCanvas').onclick=()=>ctx.clearRect(0,0,cv.width,cv.height)}
+else if(name==='Zen Space'){c.innerHTML='<div style="text-align:center;padding:35px"><div style="font-size:65px">🌙</div><h3>Pause. Breathe. Reset.</h3><p class="muted" style="margin-top:15px">Let this moment be enough.</p></div>'}
+}
+$('revisionInput').value=localStorage.getItem('jhumpaRevision')||'';updateProgress();renderTasks();renderMathChapters();
+</script>
+</body>
+</html>
