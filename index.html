@@ -1,0 +1,464 @@
+?variant="standard" title="JHUMPA'S CREATION — index.html" id="83172"}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17152b">
+<meta name="description" content="Jhumpa's Creation - Learn, Play and Relax">
+<title>JHUMPA'S CREATION</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap');
+
+:root{
+--bg:#111022;
+--panel:#1d1b35;
+--text:#fff;
+--muted:#aaa7c5;
+--pink:#ff8eb7;
+--purple:#a995ff;
+--blue:#8dcaff;
+--green:#91e8bd;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+background:var(--bg);
+color:var(--text);
+font-family:Poppins,sans-serif;
+min-height:100vh;
+}
+button{font:inherit;cursor:pointer;border:0}
+.app{max-width:1250px;margin:auto;padding:20px}
+header{
+display:flex;justify-content:space-between;
+align-items:center;padding:15px 0;
+}
+.logo{font-weight:800;font-size:19px;letter-spacing:1px}
+.logo span{color:var(--pink)}
+.pill{
+background:var(--panel);padding:9px 15px;
+border-radius:30px;color:var(--pink);font-size:12px;
+}
+.hero{
+margin:25px 0;padding:35px 25px;
+border-radius:28px;
+background:linear-gradient(120deg,#49365f,#25294d,#633b65);
+position:relative;overflow:hidden;
+}
+.hero:after{
+content:"✦";position:absolute;font-size:160px;
+right:20px;top:-35px;opacity:.13;
+}
+.hero small{color:#ffd0e2;letter-spacing:3px}
+.hero h1{
+font-family:"Playfair Display",serif;
+font-size:clamp(32px,7vw,55px);
+margin:15px 0;
+}
+.hero p{color:#e4ddec;max-width:500px;font-size:14px}
+.hero button,.primary{
+margin-top:23px;padding:12px 22px;
+border-radius:30px;background:var(--pink);
+color:#241529;font-weight:700;
+}
+.section-title{margin:35px 0 18px}
+.section-title h2{font-size:23px}
+.section-title p{font-size:12px;color:var(--muted);margin-top:5px}
+.grid{
+display:grid;grid-template-columns:repeat(3,1fr);gap:17px;
+}
+.card{
+background:var(--panel);border:1px solid #ffffff10;
+border-radius:23px;padding:23px;
+transition:.25s;cursor:pointer;
+}
+.card:hover{transform:translateY(-5px);border-color:var(--pink)}
+.card .emoji{font-size:38px}
+.card h3{margin:15px 0 7px}
+.card p{font-size:12px;color:var(--muted);line-height:1.7}
+.card button{
+margin-top:18px;padding:9px 17px;
+border-radius:20px;background:#ffffff12;color:white;
+}
+.study{border-top:3px solid var(--blue)}
+.games{border-top:3px solid var(--pink)}
+.stress{border-top:3px solid var(--green)}
+.subgrid{
+display:grid;grid-template-columns:repeat(3,1fr);gap:13px;
+}
+.item{
+padding:18px;background:var(--panel);
+border-radius:17px;border:1px solid #ffffff10;
+cursor:pointer;
+}
+.item:active{transform:scale(.97)}
+.item span{font-size:25px}
+.item h4{font-size:13px;margin-top:9px}
+.item p{font-size:11px;color:var(--muted);margin-top:4px}
+.page{display:none;animation:appear .3s}
+.page.active{display:block}
+@keyframes appear{
+from{opacity:0;transform:translateY(10px)}
+to{opacity:1;transform:translateY(0)}
+}
+.back{
+background:#ffffff12;color:white;
+padding:9px 16px;border-radius:20px;margin:20px 0;
+}
+.page h2{font-size:25px;margin:12px 0}
+.box{
+background:var(--panel);padding:22px;
+border-radius:20px;margin:15px 0;
+}
+.box input,.box textarea,.box select{
+width:100%;padding:12px;border-radius:12px;
+background:#111022;color:white;border:1px solid #ffffff20;
+margin:10px 0;font:inherit;
+}
+.action{
+padding:11px 18px;border-radius:13px;
+background:var(--pink);color:#201427;font-weight:700;
+}
+.result{margin-top:15px;line-height:1.8;color:var(--green)}
+footer{
+text-align:center;color:var(--muted);
+font-size:11px;padding:40px 0;
+}
+.progress{
+height:7px;background:#ffffff15;
+border-radius:20px;margin-top:12px;overflow:hidden;
+}
+.progress div{height:100%;width:0;background:var(--pink)}
+@media(max-width:650px){
+.app{padding:15px}
+.grid{grid-template-columns:1fr}
+.subgrid{grid-template-columns:repeat(2,1fr)}
+.hero{padding:28px 20px}
+.card{padding:20px}
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header>
+<div class="logo">JHUMPA'S <span>CREATION</span></div>
+<div class="pill">✦ YOUR LITTLE WORLD</div>
+</header>
+
+<main id="home">
+<section class="hero">
+<small>WELCOME TO YOUR WORLD</small>
+<h1>Hey, Jhumpa! ✨</h1>
+<p>A little place to learn something new, play without limits and give your mind a peaceful break.</p>
+<button onclick="document.getElementById('zones').scrollIntoView({behavior:'smooth'})">Explore Your World →</button>
+</section>
+
+<div class="section-title">
+<h2>Your Three Worlds 🌷</h2>
+<p>Choose what you feel like doing today.</p>
+</div>
+
+<div class="grid" id="zones">
+<div class="card study" onclick="openPage('study')">
+<div class="emoji">📚</div>
+<h3>Study Zone</h3>
+<p>Your Class 10 CBSE preparation centre. Notes, practice, revision and mock tests.</p>
+<button>Enter Study Zone →</button>
+</div>
+
+<div class="card games" onclick="openPage('games')">
+<div class="emoji">🎮</div>
+<h3>Game Zone</h3>
+<p>Mini-games, puzzles and fun simulation experiences.</p>
+<button>Enter Game Zone →</button>
+</div>
+
+<div class="card stress" onclick="openPage('stress')">
+<div class="emoji">🌸</div>
+<h3>Stress Release</h3>
+<p>Take a break, explore creative activities and enjoy some peaceful moments.</p>
+<button>Enter Relaxation →</button>
+</div>
+</div>
+
+<div class="section-title">
+<h2>Your Progress ⭐</h2>
+<p>Your activities are saved on this device.</p>
+</div>
+<div class="box">
+<h3>📖 Study Chapters Completed</h3>
+<h2 id="progressText">0 chapters</h2>
+<div class="progress"><div id="progressBar"></div></div>
+<p style="font-size:11px;color:var(--muted);margin-top:10px">Update your progress in Study Zone.</p>
+</div>
+</main>
+
+<section class="page" id="study">
+<button class="back" onclick="goHome()">← Home</button>
+<h2>📚 Study Zone</h2>
+<p style="color:var(--muted)">Class 10 CBSE | Your preparation centre</p>
+<div class="subgrid" style="margin-top:20px">
+<div class="item" onclick="subject('Mathematics')"><span>📐</span><h4>Mathematics</h4><p>Standard Maths</p></div>
+<div class="item" onclick="subject('Science')"><span>🔬</span><h4>Science</h4><p>Physics, Chemistry, Biology</p></div>
+<div class="item" onclick="subject('Social Science')"><span>🌍</span><h4>Social Science</h4><p>All four subjects</p></div>
+<div class="item" onclick="subject('English')"><span>📖</span><h4>English</h4><p>Literature & Grammar</p></div>
+<div class="item" onclick="subject('Hindi Course A')"><span>✍️</span><h4>Hindi Course A</h4><p>Literature & Grammar</p></div>
+<div class="item" onclick="openPage('planner')"><span>🗓️</span><h4>Study Planner</h4><p>Daily targets</p></div>
+</div>
+<div class="box">
+<h3>📊 Chapter Progress Tracker</h3>
+<input id="chapterName" placeholder="Enter completed chapter name">
+<button class="action" onclick="addChapter()">Mark Completed ✓</button>
+<div id="chapterList" class="result"></div>
+</div>
+<div class="box">
+<h3>🧠 Quick Revision</h3>
+<p>Write down a question you want to revise.</p>
+<textarea id="revisionInput" placeholder="Your revision notes..."></textarea>
+<button class="action" onclick="saveRevision()">Save Revision Notes</button>
+<div id="revisionResult" class="result"></div>
+</div>
+</section>
+
+<section class="page" id="subjectPage">
+<button class="back" onclick="openPage('study')">← Study Zone</button>
+<h2 id="subjectTitle">Subject</h2>
+<div class="box">
+<h3>Available Study Resources</h3>
+<p style="color:var(--muted);margin:12px 0">Choose what you want to study.</p>
+<div class="subgrid">
+<div class="item" onclick="resource('Notes')">📝<h4>Chapter Notes</h4></div>
+<div class="item" onclick="resource('NCERT Solutions')">📚<h4>NCERT Solutions</h4></div>
+<div class="item" onclick="resource('Previous Year Questions')">📄<h4>PYQs</h4></div>
+<div class="item" onclick="resource('Important Questions')">⭐<h4>Important Questions</h4></div>
+<div class="item" onclick="resource('MCQ Practice')">🧠<h4>MCQ Practice</h4></div>
+<div class="item" onclick="resource('Sample Papers')">📋<h4>Sample Papers</h4></div>
+</div>
+<div id="resourceResult" class="result"></div>
+</div>
+</section>
+
+<section class="page" id="games">
+<button class="back" onclick="goHome()">← Home</button>
+<h2>🎮 Game Zone</h2>
+<p style="color:var(--muted)">Your fun starts here!</p>
+<div class="subgrid" style="margin-top:20px">
+<div class="item" onclick="startGame('Supermarket Simulator')">🛒<h4>Supermarket</h4><p>Manage your store</p></div>
+<div class="item" onclick="startGame('Cafe Simulator')">☕<h4>Cafe Simulator</h4></div>
+<div class="item" onclick="startGame('Bakery Simulator')">🧁<h4>Bakery Simulator</h4></div>
+<div class="item" onclick="startGame('Memory Match')">🧠<h4>Memory Match</h4></div>
+<div class="item" onclick="startGame('Number Challenge')">🔢<h4>Number Challenge</h4></div>
+<div class="item" onclick="startGame('Tic Tac Toe')">⭕<h4>Tic Tac Toe</h4></div>
+<div class="item" onclick="startGame('Word Puzzle')">🔤<h4>Word Puzzle</h4></div>
+<div class="item" onclick="startGame('Color Challenge')">🎨<h4>Color Challenge</h4></div>
+<div class="item" onclick="startGame('Virtual Pet')">🐱<h4>Virtual Pet</h4></div>
+</div>
+<div class="box" id="gameArea">
+<h3>🎲 Game Console</h3>
+<p style="color:var(--muted);margin-top:8px">Select a game to begin.</p>
+</div>
+</section>
+
+<section class="page" id="stress">
+<button class="back" onclick="goHome()">← Home</button>
+<h2>🌸 Stress Release</h2>
+<p style="color:var(--muted)">Take a little break. You deserve it.</p>
+<div class="subgrid" style="margin-top:20px">
+<div class="item" onclick="startGame('Bubble Pop')">🫧<h4>Bubble Pop</h4></div>
+<div class="item" onclick="startGame('Happiness Jar')">💌<h4>Happiness Jar</h4></div>
+<div class="item" onclick="startGame('Digital Garden')">🌻<h4>Digital Garden</h4></div>
+<div class="item" onclick="startGame('Drawing Pad')">🎨<h4>Drawing Pad</h4></div>
+<div class="item" onclick="startGame('Breathing Guide')">🌿<h4>Breathing Guide</h4></div>
+<div class="item" onclick="startGame('Zen Space')">🌙<h4>Zen Space</h4></div>
+</div>
+<div class="box" id="stressArea">
+<h3>🌷 Your Relaxation Space</h3>
+<p style="color:var(--muted);margin-top:8px">Choose an activity above.</p>
+</div>
+</section>
+
+<section class="page" id="planner">
+<button class="back" onclick="openPage('study')">← Study Zone</button>
+<h2>🗓️ Study Planner</h2>
+<div class="box">
+<input id="taskInput" placeholder="Enter today's study target">
+<button class="action" onclick="addTask()">Add Target +</button>
+<div id="taskList" class="result"></div>
+</div>
+</section>
+
+<footer>
+<p>Made with ✨ for Jhumpa</p>
+<p style="margin-top:7px">JHUMPA'S CREATION · LEARN • PLAY • RELAX</p>
+</footer>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+function openPage(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+$('home').style.display='none';
+$(id).classList.add('active');
+window.scrollTo(0,0);
+}
+function goHome(){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+$('home').style.display='block';
+window.scrollTo(0,0);
+}
+let chapters=JSON.parse(localStorage.getItem('jhumpaChapters')||'[]');
+function updateProgress(){
+$('progressText').textContent=chapters.length+' chapters';
+$('progressBar').style.width=Math.min(chapters.length*5,100)+'%';
+$('chapterList').innerHTML=chapters.map(c=>'✓ '+escapeHTML(c)).join('<br>');
+}
+function addChapter(){
+let v=$('chapterName').value.trim();
+if(!v)return;
+if(!chapters.includes(v))chapters.push(v);
+localStorage.setItem('jhumpaChapters',JSON.stringify(chapters));
+$('chapterName').value='';
+updateProgress();
+}
+function escapeHTML(s){
+return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function subject(s){
+$('subjectTitle').textContent='📖 '+s;
+$('resourceResult').innerHTML='';
+openPage('subjectPage');
+}
+function resource(r){
+$('resourceResult').textContent=r+' selected. Chapter-wise content will be added in the next development stage.';
+}
+function saveRevision(){
+let v=$('revisionInput').value.trim();
+if(!v)return;
+localStorage.setItem('jhumpaRevision',v);
+$('revisionResult').textContent='✓ Revision notes saved!';
+}
+let tasks=JSON.parse(localStorage.getItem('jhumpaTasks')||'[]');
+function addTask(){
+let v=$('taskInput').value.trim();
+if(!v)return;
+tasks.push(v);
+localStorage.setItem('jhumpaTasks',JSON.stringify(tasks));
+$('taskInput').value='';
+renderTasks();
+}
+function renderTasks(){
+$('taskList').innerHTML=tasks.map((t,i)=>
+'<div style="margin:10px 0">☐ '+escapeHTML(t)+' <button onclick="removeTask('+i+')" style="background:#ff8eb7;padding:5px 9px;border-radius:8px">×</button></div>').join('');
+}
+function removeTask(i){
+tasks.splice(i,1);
+localStorage.setItem('jhumpaTasks',JSON.stringify(tasks));
+renderTasks();
+}
+const messages=[
+'You are doing better than you think. 🌷',
+'Small steps are still progress. ✨',
+'You deserve a peaceful moment today. 💗',
+'Take your time. There is no race. 🌸',
+'You have so many wonderful things ahead. ⭐'
+];
+function startGame(name){
+let area=$('gameArea');
+if($('stressArea') && $('stressArea').parentElement.classList.contains('active')) area=$('stressArea');
+area.innerHTML='<h3>'+escapeHTML(name)+'</h3><div id="gameContent" style="margin-top:15px"></div>';
+let c=$('gameContent');
+if(name==='Supermarket Simulator'||name==='Cafe Simulator'||name==='Bakery Simulator'){
+let stock=5,money=100;
+c.innerHTML='<p>Welcome, Manager! 💼</p><p>Stock: <b id="stock">5</b> | Coins: <b id="money">100</b></p><button class="action" onclick="buyStock()">Buy stock (-10 coins)</button> <button class="action" onclick="sellStock()">Serve customer (+20 coins)</button><p id="simMsg" class="result"></p>';
+window.buyStock=()=>{if(money>=10){money-=10;stock++;renderSim()}};
+window.sellStock=()=>{if(stock>0){stock--;money+=20;renderSim()}else $('simMsg').textContent='No stock! Restock first.'};
+window.renderSim=()=>{$('stock').textContent=stock;$('money').textContent=money;$('simMsg').textContent='Business is running! 🎉'};
+}else if(name==='Happiness Jar'){
+c.innerHTML='<p>Open a little happiness message 💌</p><button class="action" onclick="this.nextElementSibling.textContent=messages[Math.floor(Math.random()*messages.length)]">Open Jar</button><p class="result"></p>';
+}else if(name==='Tic Tac Toe'){
+let board=Array(9).fill(''),turn='X';
+c.innerHTML='<div id="board" style="display:grid;grid-template-columns:repeat(3,65px);gap:5px"></div><p id="ticMsg" class="result">Your turn: X</p><button class="action" onclick="startGame(name)">Restart</button>';
+function draw(){
+$('board').innerHTML=board.map((v,i)=>'<button onclick="playTic('+i+')" style="height:65px;background:#393454;color:white;border-radius:12px;font-size:25px">'+v+'</button>').join('');
+}
+window.playTic=i=>{
+if(board[i]||checkTic())return;
+board[i]=turn;
+turn=turn==='X'?'O':'X';
+draw();
+$('ticMsg').textContent=checkTic()||board.every(Boolean)?'Game over! Restart to play again.':'Your turn: '+turn;
+};
+function checkTic(){
+for(let a of [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]]){
+if(board[a[0]]&&board[a[0]]===board[a[1]]&&board[a[1]]===board[a[2]])return board[a[0]]+' wins!';
+}
+return '';
+}
+draw();
+}else if(name==='Bubble Pop'){
+c.innerHTML='<p>Tap the bubbles! 🫧</p><div id="bubbles" style="display:flex;flex-wrap:wrap;gap:10px"></div><p id="bubbleScore" class="result">Popped: 0</p>';
+let score=0;
+$('bubbles').innerHTML=Array.from({length:20},()=>'<button onclick="this.remove();document.getElementById(\'bubbleScore\').textContent=\'Popped: \'+(++window.bubbleCount)" style="font-size:28px;background:#393454;border-radius:50%;width:52px;height:52px">🫧</button>').join('');
+window.bubbleCount=0;
+}else if(name==='Breathing Guide'){
+c.innerHTML='<div style="text-align:center;padding:25px"><div id="breath" style="font-size:35px">🌿</div><h3 id="breathText">Ready?</h3><button class="action" onclick="breathStart()">Start 1-minute break</button></div>';
+window.breathStart=()=>{
+let steps=['Breathe in gently','Breathe out slowly'];
+let i=0;
+$('breathText').textContent=steps[0];
+let timer=setInterval(()=>{i++;$('breathText').textContent=steps[i%2]},4000);
+setTimeout(()=>{clearInterval(timer);$('breathText').textContent='Well done! Take your time. 🌸'},60000);
+};
+}else if(name==='Digital Garden'){
+c.innerHTML='<p>Grow your garden! 🌱</p><div id="garden" style="font-size:35px">🌱</div><button class="action" onclick="document.getElementById(\'garden\').innerHTML+=\' 🌻\'">Plant a flower +</button>';
+}else if(name==='Memory Match'){
+let cards=['🌸','🌻','🌈','🐱','🌸','🌻','🌈','🐱'].sort(()=>Math.random()-.5);
+let open=[],done=[];
+c.innerHTML='<div id="memoryBoard" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px"></div><p id="memoryMsg" class="result"></p>';
+function draw(){
+$('memoryBoard').innerHTML=cards.map((v,i)=>'<button onclick="flipMemory('+i+')" style="height:65px;border-radius:12px;background:#393454;color:white;font-size:25px">'+(done.includes(i)||open.includes(i)?v:'❔')+'</button>').join('');
+}
+window.flipMemory=i=>{
+if(open.length===2||open.includes(i)||done.includes(i))return;
+open.push(i);draw();
+if(open.length===2){
+if(cards[open[0]]===cards[open[1]]){done.push(...open);open=[];$('memoryMsg').textContent='Match! 🎉';draw()}
+else setTimeout(()=>{open=[];draw()},700);
+}
+if(done.length===8)$('memoryMsg').textContent='You won! 🌟';
+};
+draw();
+}else if(name==='Number Challenge'){
+let answer=Math.floor(Math.random()*10)+1;
+c.innerHTML='<p>Guess a number between 1 and 10.</p><input id="guess" type="number" min="1" max="10"><button class="action" onclick="checkGuess()">Check</button><p id="guessMsg" class="result"></p>';
+window.checkGuess=()=>{$('guessMsg').textContent=+$('guess').value===answer?'Correct! 🎉': 'Not quite. Try again!'};
+}else if(name==='Word Puzzle'){
+let word='JHUMPA';
+c.innerHTML='<p>Unscramble this word: <b>APMUHJ</b></p><input id="wordGuess" placeholder="Your answer"><button class="action" onclick="document.getElementById(\'wordMsg\').textContent=document.getElementById(\'wordGuess\').value.trim().toUpperCase()===\'JHUMPA\'?\'Correct! 🎉\':\'Try again!\'">Submit</button><p id="wordMsg" class="result"></p>';
+}else if(name==='Color Challenge'){
+let colors=['Pink','Purple','Blue','Green'];
+let answer=colors[Math.floor(Math.random()*4)];
+c.innerHTML='<p>Find the color: <b>'+answer+'</b></p>'+colors.map(x=>'<button class="action" style="margin:5px;background:'+(x==='Pink'?'#ff8eb7':x==='Purple'?'#a995ff':x==='Blue'?'#8dcaff':'#91e8bd')+'" onclick="document.getElementById(\'colorMsg\').textContent=\''+(x===answer?'Correct! 🎉':'Try again!')+'\'">'+x+'</button>').join('')+'<p id="colorMsg" class="result"></p>';
+}else if(name==='Virtual Pet'){
+c.innerHTML='<div style="text-align:center;font-size:65px">🐱</div><p style="text-align:center">Meet your virtual pet!</p><div style="display:flex;justify-content:center;gap:10px"><button class="action" onclick="this.parentElement.nextElementSibling.textContent=\'Your pet is happy! 😺\'">Feed 🍎</button><button class="action" onclick="this.parentElement.nextElementSibling.textContent=\'Your pet is playing! 🎾\'">Play 🎾</button></div><p class="result" style="text-align:center"></p>';
+}else if(name==='Drawing Pad'){
+c.innerHTML='<canvas id="drawCanvas" width="300" height="220" style="background:white;width:100%;border-radius:12px;touch-action:none"></canvas><button class="action" onclick="document.getElementById(\'drawCanvas\').getContext(\'2d\').clearRect(0,0,300,220)">Clear</button>';
+let cv=$('drawCanvas'),ctx=cv.getContext('2d'),drawing=false;
+cv.onpointerdown=e=>{drawing=true;ctx.beginPath();ctx.moveTo(e.offsetX*300/cv.clientWidth,e.offsetY*220/cv.clientHeight)};
+cv.onpointermove=e=>{if(!drawing)return;ctx.lineWidth=3;ctx.strokeStyle='#9b6bb3';ctx.lineTo(e.offsetX*300/cv.clientWidth,e.offsetY*220/cv.clientHeight);ctx.stroke()};
+cv.onpointerup=()=>drawing=false;
+}else if(name==='Zen Space'){
+c.innerHTML='<div style="text-align:center;padding:35px"><div style="font-size:65px">🌙</div><h3>Pause. Breathe. Reset.</h3><p style="margin-top:15px;color:var(--muted)">Let this moment be enough.</p></div>';
+}else{
+c.innerHTML='<p>Coming soon! More fun is on its way. ✨</p>';
+}
+}
+$('revisionInput').value=localStorage.getItem('jhumpaRevision')||'';
+updateProgress();
+renderTasks();
+</script>
+</body>
+</html>
